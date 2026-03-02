@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEY CONNECT — Austin Luxury Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#080808;--dark:#0e0e0e;--dark2:#141414;--dark3:#1c1c1c;
+  --gold:#c9973a;--gold2:#e8b96a;--gold-light:#f5dfa0;--gold-dim:rgba(201,151,58,0.15);
+  --white:#f8f5ef;--white2:#ede8df;--muted:rgba(248,245,239,0.45);--muted2:rgba(248,245,239,0.25);
+  --border:rgba(201,151,58,0.2);--border2:rgba(248,245,239,0.08);
+  --serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --radius:4px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--black);color:var(--white);overflow-x:hidden;cursor:none}
+
+/* Custom cursor */
+.cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s,width .3s,height .3s,background .3s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .08s,width .3s,height .3s,opacity .3s;opacity:.6}
+.cursor.expanded{width:6px;height:6px}
+.cursor-ring.expanded{width:52px;height:52px;opacity:.3}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:24px 60px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,padding .4s,backdrop-filter .4s}
+nav.scrolled{background:rgba(8,8,8,.92);backdrop-filter:blur(20px);padding:16px 60px;border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:2px;color:var(--white);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:40px}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--black);background:var(--gold);padding:12px 28px;border:none;cursor:none;transition:all .3s;text-decoration:none}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-1px)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px}
+.nav-hamburger span{width:24px;height:1.5px;background:var(--white);transition:all .3s}
+
+/* ── HERO ── */
+.hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,.85) 40%,rgba(8,8,8,.3) 100%),linear-gradient(to top,rgba(8,8,8,.9) 0%,transparent 50%);z-index:1}
+.hero-bg-img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.7)}
+.hero-grain{position:absolute;inset:0;z-index:2;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")}
+.hero-content{position:relative;z-index:3;padding:0 60px 100px;max-width:900px}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;display:flex;align-items:center;gap:16px;opacity:0;animation:fadeUp .8s .3s forwards}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold)}
+.hero-h1{font-family:var(--serif);font-size:clamp(56px,8vw,110px);font-weight:300;line-height:.95;letter-spacing:-1px;margin-bottom:32px;opacity:0;animation:fadeUp .9s .5s forwards}
+.hero-h1 em{font-style:italic;color:var(--gold)}
+.hero-h1 strong{font-weight:600;display:block}
+.hero-sub{font-size:15px;font-weight:300;color:var(--muted);max-width:440px;line-height:1.7;margin-bottom:48px;opacity:0;animation:fadeUp .8s .7s forwards}
+.hero-actions{display:flex;align-items:center;gap:24px;opacity:0;animation:fadeUp .8s .9s forwards}
+.btn-gold{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--black);background:var(--gold);padding:18px 44px;text-decoration:none;transition:all .3s;display:inline-block}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 20px 60px rgba(201,151,58,.3)}
+.btn-outline{font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--white);border:1px solid rgba(248,245,239,.3);padding:18px 44px;text-decoration:none;transition:all .3s;display:inline-block}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-scroll{position:absolute;bottom:40px;right:60px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn 1s 1.2s forwards}
+.hero-scroll span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);writing-mode:vertical-lr}
+.hero-scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollLine 2s 1.5s infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ── STATS BAR ── */
+.stats-bar{background:var(--dark2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:32px 60px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{text-align:center;padding:0 20px;border-right:1px solid var(--border2)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:var(--serif);font-size:44px;font-weight:300;color:var(--gold);letter-spacing:-1px;line-height:1}
+.stat-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+/* ── SECTION COMMONS ── */
+section{padding:120px 60px}
+.section-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:16px}
+.section-eyebrow::before{content:'';width:30px;height:1px;background:var(--gold)}
+.section-title{font-family:var(--serif);font-size:clamp(36px,5vw,64px);font-weight:300;line-height:1.05;letter-spacing:-.5px}
+.section-title em{font-style:italic;color:var(--gold)}
+
+/* ── ABOUT ── */
+.about{background:var(--dark);display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.about-text{}
+.about-body{font-size:16px;font-weight:300;color:rgba(248,245,239,.7);line-height:1.9;margin-top:28px}
+.about-body p+p{margin-top:16px}
+.about-divider{width:60px;height:1px;background:var(--gold);margin:32px 0}
+.about-detail{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.about-image-wrap{position:relative}
+.about-img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:brightness(.85)}
+.about-img-accent{position:absolute;bottom:-24px;right:-24px;width:200px;height:200px;border:1px solid var(--gold);z-index:0;pointer-events:none}
+.about-img-tag{position:absolute;bottom:24px;left:-24px;background:var(--gold);color:var(--black);padding:16px 24px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;z-index:2}
+
+/* ── SERVICES ── */
+.services{background:var(--black)}
+.services-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:64px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2)}
+.service-card{background:var(--dark);padding:44px 36px;transition:background .3s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold-dim) 0%,transparent 60%);opacity:0;transition:opacity .4s}
+.service-card:hover{background:var(--dark2)}
+.service-card:hover::before{opacity:1}
+.service-num{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--gold);margin-bottom:28px}
+.service-icon{font-size:28px;margin-bottom:20px}
+.service-name{font-family:var(--serif);font-size:26px;font-weight:400;margin-bottom:14px;line-height:1.2}
+.service-desc{font-size:13px;font-weight:300;color:var(--muted);line-height:1.8}
+.service-arrow{position:absolute;bottom:36px;right:36px;width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px;transition:all .3s;opacity:0}
+.service-card:hover .service-arrow{opacity:1;transform:translate(3px,-3px)}
+
+/* ── LISTINGS ── */
+.listings{background:var(--dark)}
+.listings-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px}
+.listings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.listing-card{position:relative;overflow:hidden;background:var(--dark2);cursor:none}
+.listing-card:first-child{grid-column:span 2}
+.listing-img-wrap{position:relative;overflow:hidden}
+.listing-img-wrap img{width:100%;height:320px;object-fit:cover;transition:transform .6s ease;filter:brightness(.8)}
+.listing-card:first-child .listing-img-wrap img{height:440px}
+.listing-card:hover .listing-img-wrap img{transform:scale(1.06)}
+.listing-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.85) 0%,transparent 50%)}
+.listing-badge{position:absolute;top:20px;left:20px;background:var(--gold);color:var(--black);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;z-index:2}
+.listing-info{padding:24px}
+.listing-price{font-family:var(--serif);font-size:28px;font-weight:400;color:var(--gold);letter-spacing:-.5px}
+.listing-addr{font-size:14px;font-weight:500;margin-top:4px}
+.listing-loc{font-size:12px;color:var(--muted);margin-top:2px}
+.listing-specs{display:flex;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border2)}
+.listing-spec{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.listing-spec strong{color:var(--white);font-weight:500}
+
+/* ── PROCESS ── */
+.process{background:var(--black);overflow:hidden}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:72px;position:relative}
+.process-grid::before{content:'';position:absolute;top:28px;left:calc(12.5%);right:calc(12.5%);height:1px;background:var(--border);z-index:0}
+.process-step{text-align:center;padding:0 24px;position:relative;z-index:1}
+.process-num{width:56px;height:56px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;color:var(--gold);margin:0 auto 28px;background:var(--black);transition:all .4s}
+.process-step:hover .process-num{background:var(--gold);color:var(--black)}
+.process-title{font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:12px}
+.process-desc{font-size:13px;color:var(--muted);line-height:1.8;font-weight:300}
+
+/* ── TESTIMONIALS ── */
+.testimonials{background:var(--dark);position:relative;overflow:hidden}
+.testimonials::before{content:'"';position:absolute;top:-40px;left:40px;font-family:var(--serif);font-size:400px;color:rgba(201,151,58,.04);line-height:1;pointer-events:none;user-select:none}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.testimonial-card{background:var(--dark2);border:1px solid var(--border2);padding:40px;transition:border-color .3s}
+.testimonial-card:hover{border-color:var(--border)}
+.testimonial-stars{color:var(--gold);font-size:14px;letter-spacing:3px;margin-bottom:20px}
+.testimonial-text{font-family:var(--serif);font-size:18px;font-weight:300;font-style:italic;line-height:1.7;color:var(--white2);margin-bottom:24px}
+.testimonial-author{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.testimonial-detail{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* ── AREAS ── */
+.areas{background:var(--black)}
+.areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+.area-card{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:none}
+.area-img{width:100%;height:100%;object-fit:cover;filter:brightness(.5);transition:transform .6s ease,filter .4s}
+.area-card:hover .area-img{transform:scale(1.08);filter:brightness(.35)}
+.area-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 24px;background:linear-gradient(to top,rgba(8,8,8,.8) 0%,transparent 60%)}
+.area-name{font-family:var(--serif);font-size:28px;font-weight:400;letter-spacing:-.3px}
+.area-count{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.area-link{position:absolute;top:20px;right:20px;width:36px;height:36px;border:1px solid rgba(248,245,239,.3);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:14px;opacity:0;transition:all .3s;text-decoration:none}
+.area-card:hover .area-link{opacity:1}
+
+/* ── CONTACT ── */
+.contact{background:var(--dark);display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.contact-info{}
+.contact-body{font-size:15px;font-weight:300;color:var(--muted);line-height:1.8;margin-top:24px;margin-bottom:40px}
+.contact-detail{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.contact-detail-icon{width:40px;height:40px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px;flex-shrink:0}
+.contact-detail-text{}
+.contact-detail-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.contact-detail-val{font-size:14px;font-weight:500}
+.contact-form{}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.form-field label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.form-field input,.form-field select,.form-field textarea{font-family:var(--sans);font-size:14px;font-weight:300;background:var(--dark3);border:1px solid var(--border2);color:var(--white);padding:14px 18px;outline:none;transition:border-color .3s;width:100%;-webkit-appearance:none}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--gold)}
+.form-field input::placeholder,.form-field textarea::placeholder{color:var(--muted2)}
+.form-field select option{background:var(--dark3)}
+.form-field textarea{resize:vertical;min-height:120px}
+.form-submit{width:100%;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--black);background:var(--gold);border:none;padding:20px;cursor:none;transition:all .3s;margin-top:8px}
+.form-submit:hover{background:var(--gold2)}
+
+/* ── FOOTER ── */
+footer{background:var(--black);border-top:1px solid var(--border2);padding:60px 60px 40px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:48px}
+.footer-brand{}
+.footer-logo{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:2px;margin-bottom:16px}
+.footer-logo span{color:var(--gold)}
+.footer-tagline{font-size:13px;font-weight:300;color:var(--muted);line-height:1.7;max-width:260px}
+.footer-social{display:flex;gap:12px;margin-top:24px}
+.footer-social a{width:36px;height:36px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:14px;transition:all .3s}
+.footer-social a:hover{border-color:var(--gold);color:var(--gold)}
+.footer-col-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.footer-col a{display:block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:10px;transition:color .3s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid var(--border2);padding-top:24px;display:flex;align-items:center;justify-content:space-between}
+.footer-copy{font-size:12px;color:var(--muted)}
+.footer-trec{font-size:11px;color:var(--muted);letter-spacing:.5px}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ── MOBILE NAV ── */
+.mobile-nav{position:fixed;inset:0;background:var(--black);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;transform:translateX(100%);transition:transform .4s cubic-bezier(.77,0,.175,1)}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav a{font-family:var(--serif);font-size:36px;font-weight:300;color:var(--white);text-decoration:none;transition:color .3s}
+.mobile-nav a:hover{color:var(--gold)}
+.mobile-nav .nav-cta{font-family:var(--sans);font-size:13px;margin-top:20px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav{padding:20px 30px}
+  nav.scrolled{padding:14px 30px}
+  .hero-content{padding:0 30px 80px}
+  section{padding:80px 30px}
+  .stats-bar{padding:28px 30px;grid-template-columns:repeat(2,1fr);gap:24px}
+  .stat-item{border-right:none;border-bottom:1px solid var(--border2);padding-bottom:20px}
+  .stat-item:nth-child(2n){border-right:none}
+  .about,.contact{grid-template-columns:1fr;gap:48px}
+  .about-img-accent,.about-img-tag{display:none}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .listings-grid{grid-template-columns:1fr}
+  .listing-card:first-child{grid-column:span 1}
+  .process-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .process-grid::before{display:none}
+  .testimonials-grid{grid-template-columns:1fr}
+  .areas-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .nav-hamburger{display:flex}
+  .services-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;align-items:flex-start}
+  .services-header,.listings-header{flex-direction:column;gap:20px;align-items:flex-start}
+  .hero-scroll{display:none}
+  footer{padding:48px 30px 32px}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#listings" onclick="closeMobileNav()">Listings</a>
+  <a href="#areas" onclick="closeMobileNav()">Areas</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  <a href="#contact" class="nav-cta" onclick="closeMobileNav()">Get Started</a>
+</div>
+
+<!-- Nav -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">KEY <span>CONNECT</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#listings">Listings</a>
+    <a href="#areas">Areas</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Get Started</a>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img class="hero-bg-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800&q=80" alt="Luxury Austin home">
+    <div class="hero-grain"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Austin, Texas · Est. 2024</div>
+    <h1 class="hero-h1">
+      <em>Luxury</em>
+      <strong>Real Estate</strong>
+      Redefined.
+    </h1>
+    <p class="hero-sub">KEY CONNECT brings white-glove service to Austin's most coveted properties. From lakefront estates to downtown penthouses — we open the right doors.</p>
+    <div class="hero-actions">
+      <a href="#listings" class="btn-gold">View Listings</a>
+      <a href="#contact" class="btn-outline">Work With Us</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">$2.4B+</div>
+    <div class="stat-label">Volume Sold</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num">850+</div>
+    <div class="stat-label">Homes Closed</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num">98%</div>
+    <div class="stat-label">Client Satisfaction</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num">15+</div>
+    <div class="stat-label">Years in Austin</div>
+  </div>
+</div>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="about-text reveal">
+    <div class="section-eyebrow">Our Story</div>
+    <h2 class="section-title">Austin's Most<br><em>Connected</em><br>Brokerage</h2>
+    <div class="about-body">
+      <p>KEY CONNECT was built on a simple idea: every client deserves the kind of real estate experience once reserved for the ultra-wealthy. Transparent, strategic, deeply personal.</p>
+      <p>We specialize in Austin's luxury residential market, new construction, and commercial investments — combining local expertise with a curated network of buyers and sellers across Texas and beyond.</p>
+    </div>
+    <div class="about-divider"></div>
+    <div class="about-detail">Licensed Texas Real Estate Brokerage · TREC Regulated</div>
+  </div>
+  <div class="about-image-wrap reveal reveal-delay-2">
+    <img class="about-img" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" alt="Luxury Austin property">
+    <div class="about-img-accent"></div>
+    <div class="about-img-tag">Austin, TX</div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-eyebrow reveal">What We Do</div>
+      <h2 class="section-title reveal">Full-Spectrum<br><em>Real Estate</em></h2>
+    </div>
+    <a href="#contact" class="btn-outline reveal" style="white-space:nowrap">All Services →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon">🏡</div>
+      <div class="service-name">Residential Buy & Sell</div>
+      <div class="service-desc">Expert guidance through every step of buying or selling your Austin home — from initial search to closing day.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <div class="service-icon">💎</div>
+      <div class="service-name">Luxury Homes</div>
+      <div class="service-desc">Discreet representation for Austin's finest estates. Access to off-market listings and an elite network of high-net-worth buyers.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <div class="service-icon">🏗️</div>
+      <div class="service-name">New Construction</div>
+      <div class="service-desc">Navigate Austin's booming new-build market with confidence. We work directly with builders to secure the best terms for you.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">04</div>
+      <div class="service-icon">🏢</div>
+      <div class="service-name">Commercial</div>
+      <div class="service-desc">Office, retail, and investment properties across the Austin metro. Data-driven analysis and negotiation for maximum ROI.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">05</div>
+      <div class="service-icon">✈️</div>
+      <div class="service-name">Relocation</div>
+      <div class="service-desc">Moving to Austin? We make it seamless — neighborhood tours, school research, and concierge-level support from day one.</div>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card reveal reveal-delay-3" style="background:var(--gold-dim);border:1px solid var(--border)">
+      <div class="service-num" style="color:var(--white)">→</div>
+      <div class="service-icon">🔑</div>
+      <div class="service-name" style="color:var(--gold)">Ready to Begin?</div>
+      <div class="service-desc">Schedule a no-obligation consultation with a KEY CONNECT agent today.</div>
+      <a href="#contact" class="btn-gold" style="margin-top:24px;display:inline-block;font-size:11px;padding:14px 28px">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Listings -->
+<section class="listings" id="listings">
+  <div class="listings-header">
+    <div>
+      <div class="section-eyebrow reveal">Portfolio</div>
+      <h2 class="section-title reveal">Featured<br><em>Properties</em></h2>
+    </div>
+    <a href="#contact" class="btn-outline reveal">All Listings →</a>
+  </div>
+  <div class="listings-grid">
+    <div class="listing-card reveal">
+      <div class="listing-img-wrap">
+        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1200&q=80" alt="Luxury listing">
+        <div class="listing-badge">Featured</div>
+      </div>
+      <div class="listing-info">
+        <div class="listing-price">$4,250,000</div>
+        <div class="listing-addr">2847 Barton Creek Blvd</div>
+        <div class="listing-loc">Barton Creek, Austin TX</div>
+        <div class="listing-specs">
+          <div class="listing-spec"><strong>5</strong> Beds</div>
+          <div class="listing-spec"><strong>6</strong> Baths</div>
+          <div class="listing-spec"><strong>6,400</strong> sq ft</div>
+          <div class="listing-spec"><strong>1.2</strong> Acres</div>
+        </div>
+      </div>
+    </div>
+    <div class="listing-card reveal reveal-delay-1">
+      <div class="listing-img-wrap">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Luxury listing">
+        <div class="listing-badge">New</div>
+      </div>
+      <div class="listing-info">
+        <div class="listing-price">$1,895,000</div>
+        <div class="listing-addr">104 West 6th St, PH3</div>
+        <div class="listing-loc">Downtown Austin TX</div>
+        <div class="listing-specs">
+          <div class="listing-spec"><strong>3</strong> Beds</div>
+          <div class="listing-spec"><strong>3.5</strong> Baths</div>
+          <div class="listing-spec"><strong>2,800</strong> sq ft</div>
+        </div>
+      </div>
+    </div>
+    <div class="listing-card reveal reveal-delay-1">
+      <div class="listing-img-wrap">
+        <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800&q=80" alt="Luxury listing">
+        <div class="listing-badge">Pending</div>
+      </div>
+      <div class="listing-info">
+        <div class="listing-price">$2,650,000</div>
+        <div class="listing-addr">9811 Lake Austin Blvd</div>
+        <div class="listing-loc">Lake Austin, TX</div>
+        <div class="listing-specs">
+          <div class="listing-spec"><strong>4</strong> Beds</div>
+          <div class="listing-spec"><strong>4</strong> Baths</div>
+          <div class="listing-spec"><strong>4,100</strong> sq ft</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:48px" class="reveal">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Looking for something specific? We have access to off-market properties not listed here.</p>
+    <a href="#contact" class="btn-gold">Request Private Listings</a>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="process" id="process">
+  <div style="text-align:center">
+    <div class="section-eyebrow reveal" style="justify-content:center">How It Works</div>
+    <h2 class="section-title reveal">The KEY CONNECT<br><em>Experience</em></h2>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="process-num">01</div>
+      <div class="process-title">Consultation</div>
+      <div class="process-desc">A dedicated agent learns your goals, timeline, and vision — no pressure, just clarity.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="process-num">02</div>
+      <div class="process-title">Strategy</div>
+      <div class="process-desc">We craft a custom market strategy and curate properties — including exclusive off-market opportunities.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="process-num">03</div>
+      <div class="process-title">Negotiation</div>
+      <div class="process-desc">Skilled negotiators work on your behalf to secure the best possible terms and price.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="process-num">04</div>
+      <div class="process-title">Close & Beyond</div>
+      <div class="process-desc">We handle every detail through closing — and stay connected long after the keys are yours.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+  <div class="section-eyebrow reveal">Client Stories</div>
+  <h2 class="section-title reveal">What Our Clients<br><em>Say</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"KEY CONNECT found us our dream home in Barton Creek before it even hit the market. Flawless experience from start to finish."</div>
+      <div class="testimonial-author">Michael & Sarah T.</div>
+      <div class="testimonial-detail">Barton Creek · Purchased $3.8M</div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"We relocated from New York and were nervous about the Austin market. KEY CONNECT made us feel at home from day one."</div>
+      <div class="testimonial-author">David L.</div>
+      <div class="testimonial-detail">West Lake Hills · Purchased $2.1M</div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"Sold our commercial property in 18 days above asking. Their network and negotiation skills are unmatched in Austin."</div>
+      <div class="testimonial-author">Jennifer R.</div>
+      <div class="testimonial-detail">Downtown Austin · Commercial Sale</div>
+    </div>
+  </div>
+</section>
+
+<!-- Areas -->
+<section class="areas" id="areas">
+  <div class="section-eyebrow reveal">Coverage</div>
+  <h2 class="section-title reveal">Austin's Finest<br><em>Neighborhoods</em></h2>
+  <div class="areas-grid">
+    <div class="area-card reveal">
+      <img class="area-img" src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&q=80" alt="Downtown Austin">
+      <div class="area-overlay">
+        <div class="area-name">Downtown</div>
+        <div class="area-count">24 Active Listings</div>
+      </div>
+      <a href="#contact" class="area-link">→</a>
+    </div>
+    <div class="area-card reveal reveal-delay-1">
+      <img class="area-img" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80" alt="West Lake Hills">
+      <div class="area-overlay">
+        <div class="area-name">West Lake Hills</div>
+        <div class="area-count">18 Active Listings</div>
+      </div>
+      <a href="#contact" class="area-link">→</a>
+    </div>
+    <div class="area-card reveal reveal-delay-2">
+      <img class="area-img" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" alt="Barton Creek">
+      <div class="area-overlay">
+        <div class="area-name">Barton Creek</div>
+        <div class="area-count">12 Active Listings</div>
+      </div>
+      <a href="#contact" class="area-link">→</a>
+    </div>
+    <div class="area-card reveal reveal-delay-3">
+      <img class="area-img" src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&q=80" alt="Lake Austin">
+      <div class="area-overlay">
+        <div class="area-name">Lake Austin</div>
+        <div class="area-count">9 Active Listings</div>
+      </div>
+      <a href="#contact" class="area-link">→</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="contact-info reveal">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Let's Open<br>the Right<br><em>Doors</em></h2>
+    <p class="contact-body">Whether you're buying, selling, or just exploring — our team is ready to provide expert guidance with zero pressure.</p>
+    <div class="contact-detail">
+      <div class="contact-detail-icon">📍</div>
+      <div class="contact-detail-text">
+        <div class="contact-detail-label">Office</div>
+        <div class="contact-detail-val">Austin, Texas</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-detail-icon">📞</div>
+      <div class="contact-detail-text">
+        <div class="contact-detail-label">Phone</div>
+        <div class="contact-detail-val">(512) 000-0000</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-detail-icon">✉️</div>
+      <div class="contact-detail-text">
+        <div class="contact-detail-label">Email</div>
+        <div class="contact-detail-val">hello@keyconnect.com</div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form reveal reveal-delay-2">
+    <div class="form-row">
+      <div class="form-field"><label>First Name</label><input type="text" placeholder="John"></div>
+      <div class="form-field"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>Phone</label><input type="tel" placeholder="(512) 000-0000"></div>
+      <div class="form-field"><label>Email</label><input type="email" placeholder="john@email.com"></div>
+    </div>
+    <div class="form-field">
+      <label>I'm Looking To</label>
+      <select>
+        <option value="">Select...</option>
+        <option>Buy a Home</option>
+        <option>Sell a Home</option>
+        <option>Buy & Sell</option>
+        <option>Invest in Real Estate</option>
+        <option>Relocate to Austin</option>
+        <option>Learn About the Market</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Budget Range</label>
+      <select>
+        <option value="">Select...</option>
+        <option>Under $500K</option>
+        <option>$500K – $1M</option>
+        <option>$1M – $2M</option>
+        <option>$2M – $5M</option>
+        <option>$5M+</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Message</label>
+      <textarea placeholder="Tell us about your real estate goals..."></textarea>
+    </div>
+    <button class="form-submit" onclick="handleSubmit(this)">Send Message →</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">KEY <span>CONNECT</span></div>
+      <div class="footer-tagline">Austin's premier luxury real estate brokerage. Opening the right doors since 2024.</div>
+      <div class="footer-social">
+        <a href="#">in</a>
+        <a href="#">f</a>
+        <a href="#">𝕏</a>
+        <a href="#">ig</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Services</div>
+      <a href="#services">Residential</a>
+      <a href="#services">Luxury Homes</a>
+      <a href="#services">New Construction</a>
+      <a href="#services">Commercial</a>
+      <a href="#services">Relocation</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Areas</div>
+      <a href="#areas">Downtown Austin</a>
+      <a href="#areas">West Lake Hills</a>
+      <a href="#areas">Barton Creek</a>
+      <a href="#areas">Lake Austin</a>
+      <a href="#areas">Tarrytown</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Company</div>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Join Our Team</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 KEY CONNECT. All rights reserved.</div>
+    <div class="footer-trec">Licensed Texas Real Estate Brokerage · TREC Regulated · Equal Housing Opportunity 🏠</div>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+  ring.style.left   = e.clientX + 'px'; ring.style.top   = e.clientY + 'px';
+});
+document.querySelectorAll('a,button,.service-card,.listing-card,.area-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('expanded'); ring.classList.add('expanded'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('expanded'); ring.classList.remove('expanded'); });
+});
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Mobile nav
+function toggleMobileNav() {
+  document.getElementById('mobile-nav').classList.toggle('open');
+  const h = document.getElementById('hamburger');
+  h.classList.toggle('open');
+}
+function closeMobileNav() { document.getElementById('mobile-nav').classList.remove('open'); }
+
+// Form submit
+function handleSubmit(btn) {
+  btn.textContent = '✓ Message Sent!';
+  btn.style.background = '#27ae60';
+  btn.disabled = true;
+  setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; btn.disabled = false; }, 4000);
+}
+</script>
+</body>
+</html>
